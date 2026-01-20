@@ -1,0 +1,2 @@
+# DeepAI Code Snippet
+A [project](https://livecodes.io/?x=https://github.com/odmob17-art/amc/tree/gh-pages/src) created by [odmob17-art](https://github.com/odmob17-art) on [LiveCodes](https://livecodes.io).
