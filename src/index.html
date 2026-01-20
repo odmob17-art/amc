@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AMC Masonry - Expert Concrete & Masonry Construction</title>
+<!-- Google Fonts for a modern look -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  /* Reset & Base Styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Container */
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  /* Sections */
+  section {
+    padding: 60px 20px;
+    position: relative;
+  }
+
+  /* Header styles */
+  header {
+    background: #222;
+    color: #fff;
+  }
+
+  header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+
+  /* Hero Section */
+ .hero {
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+  }
+
+  .hero h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+  }
+
+  /* Contact Form in Hero */
+  .hero-form {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 100%;
+  }
+
+  .hero-form h3 {
+    margin-bottom: 15px;
+    color: #222;
+  }
+
+  .hero-form input, .hero-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .hero-form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007BFF;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .hero-form button:hover {
+    background-color: #0056b3;
+  }
+
+  /* Section Titles */
+  h2.section-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  h2.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #007BFF;
+    margin: 10px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Services, Why Us, Gallery, FAQ, CTA styles */
+  .services, .why-us, .gallery, .faq, .cta, .testimonials, .trust-section {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 40px 20px;
+  }
+
+  /* Service Items */
+  .service-item {
+    margin-bottom: 20px;
+  }
+
+  /* Gallery */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+  }
+
+  .gallery-grid img {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+    height: 200px;
+  }
+
+  /* FAQs */
+  .faq-item {
+    margin-bottom: 15px;
+  }
+  .faq-question {
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+  }
+  .faq-question::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+  }
+  .faq-answer {
+    display: none;
+    margin-top: 8px;
+  }
+
+  /* Testimonials */
+  .testimonial {
+    margin-bottom: 20px;
+    font-style: italic;
+    position: relative;
+    padding-left: 20px;
+  }
+  .testimonial::before {
+    content: '“';
+    font-size: 2rem;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  /* Trust Badges & Certifications */
+  .trust-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    text-align: center;
+  }
+  .trust-item {
+    flex: 1 1 150px;
+    padding: 20px;
+  }
+
+  /* Final CTA Button */
+  .cta-btn {
+    display: inline-block;
+    background-color: #007BFF;
+    color: #fff;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 6px;
+    margin-top: 20px;
+    transition: background 0.3s ease;
+  }
+  .cta-btn:hover {
+    background-color: #0056b3;
+  }
+
+  /* Footer */
+  footer {
+    background: #222;
+    color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  /* Responsive adjustments */
+  @media(max-width: 768px) {
+    .hero h2 {
+      font-size: 2rem;
+    }
+    .hero p {
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="container">
+    <h1>AMC Masonry</h1>
+    <p>Trusted Concrete & Masonry Experts</p>
+  </div>
+</header>
+
+<!-- Hero with Contact Form -->
+<section class="hero" id="home">
+  <div class="container">
+    <h2>Transforming Spaces with Expert Masonry & Concrete Work</h2>
+    <p>Request your free quote today! Fill out the form below and our team will contact you promptly.</p>
+    <div class="hero-form">
+      <h3>Request a Free Consultation</h3>
+      <form id="contact-form">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <input type="tel" name="phone" placeholder="Your Phone" required />
+        <textarea name="message" rows="4" placeholder="Your Message"></textarea>
+        <button type="submit">Get Started</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Our Services -->
+<section class="services" id="services">
+  <div class="container">
+    <h2 class="section-title">Our Services</h2>
+    <div class="service-item">
+      <h3>Concrete & Masonry Construction</h3>
+      <p>High-quality masonry, concrete, and general contracting for residential and commercial projects.</p>
+    </div>
+    <div class="service-item">
+      <h3>Home Repairs & Renovations</h3>
+      <p>Reliable repairs, remodeling, and upgrades to enhance your property’s value and appearance.</p>
+    </div>
+    <div class="service-item">
+      <h3>New Home & Commercial Building</h3>
+      <p>From foundation to finishing, we build durable, beautiful structures tailored to your needs.</p>
+    </div>
+    <div class="service-item">
+      <h3>Roofing, Waterproofing & Chimneys</h3>
+      <p>Protect your property with expert roof installation, waterproofing, and chimney repair services.</p>
+    </div>
+    <div class="service-item">
+      <h3>Custom & Artistic Masonry</h3>
+      <p>Personalized brick, stone, and decorative concrete work to elevate your space’s character.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section class="why-us" id="why-us" style="background-color:#eef2f3;">
+  <div class="container">
+    <h2 class="section-title">Why Choose AMC Masonry?</h2>
+    <ul>
+      <li><strong>Experienced & Skilled:</strong> Our team has years of proven expertise.</li>
+      <li><strong>Top-Quality Materials:</strong> We use only the best supplies for durability.</li>
+      <li><strong>Reliable & On-Time:</strong> We respect your schedule and deliver as promised.</li>
+      <li><strong>Free Estimates & Consultations:</strong> No-cost quotes and professional advice.</li>
+      <li><strong>Emergency Services:</strong> Available 24/7 for urgent needs.</li>
+      <li><strong>Customer Satisfaction:</strong> Our reviews and repeat clients speak for us.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <h2 class="section-title">Our Work Gallery</h2>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Concrete Work" />
+      <img src="https://images.unsplash.com/photo-1612832020510-2b9f0b8e1b0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Masonry Work" />
+      <img src="https://images.unsplash.com/photo-1627344482782-55f0c1d6437b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Patio Construction" />
+      <img src="https://images.unsplash.com/photo-1589694291889-ecf21f4b7f7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chimney Repair" />
+      <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Foundation Work" />
+      <img src="https://images.unsplash.com/photo-1603993494204-7f4a7f6f10d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Driveway Paving" />
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-question">How long does a typical project take?</div>
+      <div class="faq-answer">Project duration varies based on size and scope, but we provide clear timelines during consultation.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Do you offer free estimates?</div>
+      <div class="faq-answer">Yes! Reach out for a no-obligation quote and professional advice.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Are you licensed and insured?</div>
+      <div class="faq-answer">Absolutely. We are fully licensed, insured, and committed to safety and quality standards.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">What payment methods do you accept?</div>
+      <div class="faq-answer">Cash, checks, and all major credit cards.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="cta" style="background-color:#222; color:#fff; text-align:center;">
+  <div class="container">
+    <h2 class="section-title">Ready to Build Something Amazing?</h2>
+    <p>Contact AMC Masonry today for your free quote and let’s start your project!</p>
+    <a href="#home" class="cta-btn" onclick="document.querySelector('.hero-form form').scrollIntoView({behavior:'smooth'});">Get Your Free Quote Now</a>
+  </div>
+</section>
+
+<!-- Trust & Certifications -->
+<section class="trust-section">
+  <div class="container">
+    <h2 class="section-title">Trusted & Certified</h2>
+    <div class="trust-item">
+      <h4>Licensed & Insured</h4>
+      <p>We prioritize safety and quality—fully licensed and insured for your peace of mind.</p>
+    </div>
+    <div class="trust-item">
+      <h4>Customer Reviews</h4>
+      <p>Rated 5 stars on trusted platforms with numerous satisfied clients.</p>
+    </div>
+    <div class="trust-item">
+      <h4>Awards & Certifications</h4>
+      <p>Recognized for excellence in masonry and concrete work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>&copy; 2024 AMC Masonry. All rights reserved.</p>
+    <p>204 E South St, Durand, IL 61024 | (815) 543-9266 | <a href="mailto:info@amcmasonry.com" style="color:#fff;">info@amcmasonry.com</a></p>
+    <div style="margin-top:10px;">
+      <a href="#" style="margin:0 10px; color:#fff;">Facebook</a>
+      <a href="#" style="margin:0 10px; color:#fff;">Instagram</a>
+      <a href="#" style="margin:0 10px; color:#fff;">Google</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FAQ Toggle Script -->
+<script>
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const answer = q.nextElementSibling;
+      if(answer.style.display === 'block') {
+        answer.style.display = 'none';
+        q.querySelector('::after').textContent = '+';
+      } else {
+        answer.style.display = 'block';
+        q.querySelector('::after').textContent = '−';
+      }
+    });
+  });
+
+  // Simple form handler
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Thank you! We will contact you shortly.');
+    this.reset();
+  });
+</script>
+</body>
+</html>
